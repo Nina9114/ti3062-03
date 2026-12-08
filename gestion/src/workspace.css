@@ -1,0 +1,128 @@
+.field-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;}
+.field-grid label {display:flex;flex-direction:column;gap:7px;font-weight:600;font-size:13px;}
+.field-grid input,.field-grid select,.field-grid textarea {width:100%;font-weight:400;}
+.field-grid textarea {border:1px solid #becbd9;border-radius:7px;padding:11px 13px;resize:vertical;background:white;color:#17283d;}
+.full-field {grid-column:1/-1;}
+.form-actions,.tabstrip {display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.form-actions {margin-top:18px;}
+.tabstrip {margin-top:18px;}
+.error-text {color:#a61b1b;margin-top:12px;font-size:14px;}
+.table-wrap {overflow-x:auto;}
+.record-table {width:100%;border-collapse:collapse;font-size:13px;text-align:left;}
+.record-table th {background:#edf2f7;color:#334155;font-size:12px;white-space:nowrap;}
+.record-table td,.record-table th {padding:12px 10px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
+.record-table td {min-width:85px;overflow-wrap:anywhere;}
+.record-table td:first-child {min-width:150px;}
+.record-table .form-actions {margin:0;flex-wrap:nowrap;}
+.table-note {display:block;color:#596b80;margin-top:5px;font-size:12px;white-space:pre-wrap;}
+.status-label {display:inline-block;background:#edf2f7;color:#334155;padding:5px 8px;border-radius:5px;font-size:12px;white-space:nowrap;}
+.icon-action {padding:7px;}
+.progress-summary {display:flex;justify-content:space-between;align-items:baseline;gap:15px;flex-wrap:wrap;}
+.progress-summary strong {font-size:32px;font-variant-numeric:tabular-nums;color:#2559b3;}
+.progress-summary span {color:#596b80;font-size:14px;}
+.planning-progress {width:100%;height:12px;accent-color:#2559b3;margin:14px 0 18px;}
+.metric-line {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #dce3ec;border-bottom:1px solid #dce3ec;margin:20px 0;}
+.metric-line>div {padding:16px 12px;border-right:1px solid #dce3ec;}
+.metric-line>div:last-child {border-right:0;}
+.metric-line strong {font-size:23px;display:block;font-variant-numeric:tabular-nums;}
+.metric-line span {display:block;font-size:12px;color:#596b80;margin-top:4px;}
+@media(max-width:760px){.field-grid{grid-template-columns:1fr;}.metric-line{grid-template-columns:repeat(2,minmax(0,1fr));}.metric-line>div:nth-child(2){border-right:0;}.metric-line>div:nth-child(-n+2){border-bottom:1px solid #dce3ec;}}
+.record-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.record-heading h2,.record-heading h3{margin:0}.record-heading .form-actions{margin:0}.detail-record{padding:20px 0;border-bottom:1px solid #dce3ec}.detail-record:last-child{border-bottom:0}.detail-record h3{font-size:16px;overflow-wrap:anywhere}.record-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:18px 0}.record-details dt{font-size:12px;font-weight:600;color:#53657a}.record-details dd{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.5}.evidence-preview{display:block;max-width:100%;max-height:420px;object-fit:contain;object-position:left;margin:10px 0;border:1px solid #dce3ec;border-radius:7px}.evidence-item{font-size:13px;color:#53657a}.evidence-item svg{vertical-align:middle;margin-right:6px}.metric-link{font-size:12px;padding:6px 8px;margin-top:12px}@media(max-width:760px){.record-details{grid-template-columns:1fr}.metric-link{max-width:100%}}
+.report-checks{display:flex;flex-wrap:wrap;gap:14px 25px;margin:24px 0}.report-checks label,.report-section-toggle{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}.report-checks input,.report-section-toggle input{accent-color:#2559b3;width:16px;height:16px;flex-shrink:0}.report-sections>div{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,1.5fr);align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #e2e8f0}.report-sections input:not([type=checkbox]){width:100%}.import-label{position:relative;cursor:pointer;overflow:hidden}.import-label input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.import-label:focus-within{outline:3px solid #60a5fa;outline-offset:3px}.report-note{margin:15px 0 0;font-size:13px}.pdf-preview{width:100%;height:75vh;border:1px solid #dce3ec;border-radius:7px;background:#f4f6f9}@media(max-width:760px){.report-sections>div{grid-template-columns:1fr}.report-checks{flex-direction:column}}
+
+/* ProjectHub — Starfield. Exclusively the browser interface.
+   The PDF uses its own independent renderer in report.ts. */
+:root {
+  color-scheme: dark;
+  --night: #100f25;
+  --surface: #211d3b;
+  --input: #17152e;
+  --ink: #f6f1ff;
+  --muted: #c9c0e2;
+  --line: #5e527e;
+  --lavender: #c6b3ff;
+  --blue: #a8dfff;
+  --focus: #b4baff;
+  font-family: Inter, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--night);
+  accent-color: #b39bf8;
+}
+body { color: var(--ink); background: var(--night); }
+.app {
+  min-height: 100vh;
+  background-color: #15132c;
+  background-image: radial-gradient(ellipse at 88% 0%, #57417c90, transparent 52%), radial-gradient(ellipse at 30% 85%, #282b5990, transparent 65%), radial-gradient(circle at 15px 32px, #ded2ff85 0.7px, transparent 1.2px), radial-gradient(circle at 89px 78px, #a8dfff70 0.7px, transparent 1.4px), radial-gradient(circle at 51px 19px, #ead6ff45 0.5px, transparent 1px);
+  background-size: auto, auto, 193px 181px, 257px 223px, 137px 149px;
+  background-attachment: fixed;
+}
+.sidebar {
+  width: 256px;
+  background: linear-gradient(165deg, #25213f 0%, #18152f 45%, #1a1834 100%);
+  border-right: 1px solid #5e527e;
+  color: var(--ink);
+  padding: 25px 14px 18px;
+  box-shadow: 12px 0 35px #100b2522;
+}
+.brand { padding: 5px 9px 26px; gap: 13px; }
+.brand svg { color: #c7b4ff; filter: drop-shadow(0 0 9px #b797ff80); }
+.brand strong { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; font-size: 26px; letter-spacing: -.035em; color: #fff4ff; }
+.brand small { color: #ccc0eb; font-size: 11px; letter-spacing: .045em; }
+.sidebar nav { gap: 5px; }
+.nav-item { color: #d9d1ef; padding: 11px 12px; border: 1px solid transparent; border-radius: 9px; font-size: 13.5px; }
+.nav-item svg { flex-shrink: 0; color: #b6abdb; }
+.nav-item:hover { background: #3c325c; color: #fff; border-color: #625083; }
+.nav-item.active { color: #fff; background: linear-gradient(110deg, #6851ac, #43376b); border-color: #a08bd5; box-shadow: 0 4px 16px #0e0b2544; }
+.nav-item.active svg { color: #f1ddff; }
+.sidebar-footer { color: #c2b7de; border-top: 1px solid #493e65; margin-top: auto; padding-top: 17px; font-size: 11px; }
+.topbar { background: #1c1933eF; border-color: #5e527e; color: #d9cfee; padding: 15px 32px; }
+.topbar select { max-width: min(48%, 390px); }
+.workspace { min-width: 0; }
+.content { max-width: 1440px; padding: 36px clamp(22px, 3.4vw, 54px) 48px; }
+.content > h1 { color: #fff4ff; font-family: Georgia, 'Times New Roman', serif; font-weight: 500; font-size: clamp(34px, 3.4vw, 48px); letter-spacing: -.035em; line-height: 1.14; margin-bottom: 12px; overflow-wrap: anywhere; }
+h2 { font-size: 19px; letter-spacing: -.02em; color: #f7edff; }
+h3 { color: #f0e8ff; }
+.muted, .project-info small, .table-note, .metric-line span, .progress-summary span, .record-details dt, .evidence-item { color: var(--muted); }
+.muted { line-height: 1.65; }
+.panel { background: linear-gradient(140deg, #2b2544f5, #211d39f7 62%); border: 1px solid #746393; border-radius: 15px; padding: 25px; margin: 22px 0; }
+.content > .panel:first-of-type { border-top-color: #ac92d3; }
+.panel h2 { margin-bottom: 18px; }
+input:not([type=checkbox]):not([type=radio]), select, textarea, .field-grid textarea {
+  background: var(--input); color: var(--ink); border: 1px solid #75658f; border-radius: 9px; padding: 11px 13px; caret-color: #d2bfff; min-width: 0; min-height: 42px;
+}
+input::placeholder, textarea::placeholder { color: #bdb2d7; opacity: 1; }
+input[type=file] { max-width: 100%; }
+input[type=file]::file-selector-button { border: 1px solid #8271a4; background: #3e335f; color: #f7efff; border-radius: 6px; padding: 6px 10px; margin-right: 10px; cursor: pointer; }
+option { background: #211c39; color: var(--ink); }
+.field-grid { gap: 18px 22px; }
+.field-grid label { color: #e5dbf7; font-size: 13px; }
+.field-grid textarea { line-height: 1.6; }
+.primary, .secondary, .delete { border-radius: 9px; min-height: 39px; font-weight: 600; transition: background-color 160ms, border-color 160ms, box-shadow 160ms; }
+.primary { background: linear-gradient(120deg, #c2aaff, #9da9fa); color: #1a1533; border: 1px solid #d3c3ff; box-shadow: 0 4px 14px #100c2840; }
+.primary:hover:not(:disabled) { background: linear-gradient(120deg, #ddceff, #b9c3ff); color: #1a1533; box-shadow: 0 5px 18px #a48cf43b; }
+.primary:disabled { opacity: .65; box-shadow: none; }
+.secondary { color: #eee6ff; background: #342b51; border-color: #796895; }
+.secondary:hover { background: #4a3a6c; border-color: #b6a1e9; }
+.delete { color: #ffb5ca; background: #30233f; border-color: #76516a; }
+.delete:hover { color: #ffe6ee; background: #57314e; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .import-label:focus-within, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.project-row { border-bottom-color: #5c4e75; }
+.project-row > svg { color: var(--lavender); }
+.project-info strong { color: #fff5ff; }
+.empty { color: #d2c7e9; padding: 34px 14px; border: 1px dashed #6d5d8a; border-radius: 10px; }
+.record-table { color: #f1e9ff; font-variant-numeric: tabular-nums; }
+.record-table th { background: #3a3056; color: #f1e9ff; font-weight: 650; }
+.record-table td, .record-table th, .detail-record, .report-sections > div { border-bottom-color: #5b4e77; }
+.record-table tbody tr:hover { background: #3d335b70; }
+.record-table td { line-height: 1.55; }
+.status-label { color: #e6daff; background: #493a69; border: 1px solid #8a75b2; }
+.progress-summary strong { color: #cfc0ff; }
+.planning-progress { accent-color: #b5a0ff; }
+progress { border: 0; border-radius: 9px; overflow: hidden; background: #42365e; color: #c6b3ff; }
+progress::-webkit-progress-bar { background: #42365e; }
+progress::-webkit-progress-value { background: linear-gradient(90deg, #9d85ed, #a9d8ff); border-radius: 9px; }
+progress::-moz-progress-bar { background: #bba5ff; }
+.metric-line { border-color: #6d5e88; }
+.metric-line > div { border-color: #6d5e88; padding: 18px 12px; }
+.metric-line strong { color: #e0d1ff; }
+.record-details dd { color: #f2eaff; }

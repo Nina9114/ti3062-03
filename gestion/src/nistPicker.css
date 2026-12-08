@@ -1,0 +1,24 @@
+.nist-picker .nist-title,.nist-picker .nist-pagination,.nist-picker .nist-source{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.nist-picker .nist-title h2{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.nist-picker .nist-title h2 svg{color:#ddc7ff}
+.nist-picker .nist-title p{margin:0;font-size:13px}
+.nist-picker .nist-search{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin:22px 0 12px}
+.nist-picker .nist-search label{display:flex;flex-direction:column;gap:7px;font-size:13px}
+.nist-picker .nist-input{position:relative;display:flex;align-items:center}
+.nist-picker .nist-input svg{position:absolute;left:12px;color:#d8c5f7;pointer-events:none}
+.nist-picker .nist-input input{width:100%;padding-left:40px!important}
+.nist-picker .nist-tags{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:16px}
+.nist-picker .nist-tags button{font-size:12px;padding:6px 10px}
+.nist-picker .nist-tags label{display:flex;align-items:center;gap:6px;font-size:12px;margin-left:auto}
+.nist-picker .nist-result-list{border-top:1px solid #68567e}
+.nist-picker .nist-result{display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #68567e}
+.nist-picker .nist-code{color:#f1e4ff;font-weight:700;letter-spacing:.02em;font-size:13px;font-variant-numeric:tabular-nums}
+.nist-picker .nist-result strong{display:block;color:#fbf7ff;overflow-wrap:anywhere}
+.nist-picker .nist-result small{display:block;color:#ded4f2;line-height:1.5;margin-top:3px;overflow-wrap:anywhere}
+.nist-picker .nist-pagination{justify-content:flex-end;margin:14px 0;font-size:13px;color:#ded4f2}
+.nist-picker .nist-pagination span{margin-right:auto}
+.nist-picker .nist-source{justify-content:flex-start;font-size:12px}
+.nist-picker .nist-upload{position:relative;cursor:pointer;overflow:hidden}
+.nist-picker .nist-upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.nist-picker .nist-upload:focus-within{outline:2px solid #e0caff;outline-offset:3px}
+@media(max-width:760px){.nist-picker .nist-search{grid-template-columns:1fr}.nist-picker .nist-result{grid-template-columns:76px minmax(0,1fr);gap:8px}.nist-picker .nist-result button{grid-column:2;justify-self:start}.nist-picker .nist-tags label{margin-left:0}}

@@ -1,0 +1,54 @@
+.pv-panel { scroll-margin-top: 24px; color:#f3ebff; }
+.pv-panel h2 { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+.pv-panel h2 svg { color:#ddc7ff; flex-shrink:0; }
+.pv-heading { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px; }
+.pv-heading p { margin-bottom:8px; }
+.pv-count { font-size:12px; padding:6px 10px; color:#eadfff; border:1px solid #806d9f; border-radius:20px; }
+.pv-filters { display:flex; flex-wrap:wrap; gap:12px; margin:12px 0 18px; }
+.pv-filters label { display:grid; gap:6px; font-size:13px; min-width:150px; }
+.pv-filters select { width:100%; }
+.pv-caption { color:#ded4f2; font-size:12px; line-height:1.5; margin:14px 0 8px; }
+.pv-scroll { overflow-x:auto; border:1px solid #675781; border-radius:12px; padding:0 18px 8px 0; }
+.pv-gantt-head,.pv-gantt-row { display:grid; grid-template-columns:210px minmax(0,1fr); align-items:stretch; }
+.pv-gantt-head { min-height:40px; color:#e3d4ff; font-size:12px; align-items:center; }
+.pv-gantt-head>span,.pv-task { padding:12px; }
+.pv-axis { position:relative; height:30px; }
+.pv-axis span { position:absolute; top:8px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.pv-gantt-row { border-top:1px solid #554568; }
+.pv-task { display:grid; gap:3px; min-width:0; overflow-wrap:anywhere; font-size:13px; }
+.pv-task small,.pv-risk-row small { color:#d6c8e9; font-size:11px; }
+.pv-track { position:relative; min-height:52px; }
+.pv-gridline { position:absolute; top:0; bottom:0; border-left:1px solid #524667; }
+.pv-bar { position:absolute; top:50%; transform:translateY(-50%); height:14px; border-radius:8px; min-width:2px; }
+.pv-bar.waiting,.pv-swatch.waiting { background:#aa9acb; }
+.pv-bar.doing,.pv-swatch.doing { background:#c7a7ff; }
+.pv-bar.done,.pv-swatch.done { background:#90dac6; }
+.pv-bar.blocked,.pv-swatch.blocked { background:#f1a1bb; }
+.pv-legend { display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:14px; color:#e5d9f7; font-size:12px; }
+.pv-legend span { display:inline-flex; align-items:center; gap:6px; }
+.pv-swatch { display:inline-block; width:11px; height:11px; border-radius:3px; }
+.pv-check { display:flex; align-items:center; gap:8px; font-size:13px; margin:12px 0 18px; }
+.pv-check input { accent-color:#c7a7ff; }
+.pv-matrix-layout { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(220px,1fr); gap:24px; }
+.pv-matrix-area { min-width:0; }
+.pv-matrix-row { display:grid; grid-template-columns:22px repeat(5,minmax(0,1fr)); gap:5px; margin:5px 0; }
+.pv-axis-number { display:grid; place-items:center; font-size:12px; color:#e4d7f7; }
+.pv-axis-label { font-size:12px; color:#e4d7f7; }
+.pv-axis-bottom { text-align:center; }
+.pv-matrix button.pv-cell { min-height:62px; display:grid; align-content:center; justify-items:center; gap:3px; padding:5px 2px; border:1px solid #ffffff40; border-radius:8px; color:#fff; font:inherit; cursor:pointer; }
+.pv-cell strong { font-size:19px; font-variant-numeric:tabular-nums; }
+.pv-cell small { font-size:10px; line-height:1.15; }
+.pv-matrix button.pv-cell[aria-pressed="true"] { outline:3px solid #f3e4ff; outline-offset:1px; }
+.pv-matrix button.pv-cell:hover { filter:brightness(1.16); }
+.pv-matrix button.low,.pv-risk-tag.low,.pv-swatch.low { background:#24604f; color:#fff; }
+.pv-matrix button.medium,.pv-risk-tag.medium,.pv-swatch.medium { background:#79581c; color:#fff; }
+.pv-matrix button.high,.pv-risk-tag.high,.pv-swatch.high { background:#914735; color:#fff; }
+.pv-matrix button.critical,.pv-risk-tag.critical,.pv-swatch.critical { background:#8e3158; color:#fff; }
+.pv-risk-list { min-width:0; border-left:1px solid #675781; padding-left:20px; }
+.pv-risk-list h3 { margin:6px 0 12px; font-size:15px; }
+.pv-risk-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:12px 0; border-bottom:1px solid #554568; font-size:13px; }
+.pv-risk-row>div { min-width:0; overflow-wrap:anywhere; }
+.pv-risk-row small { display:block; margin-top:4px; }
+.pv-risk-tag { padding:5px 8px; border-radius:6px; white-space:nowrap; font-size:11px; }
+@media(max-width:1050px){.pv-matrix-layout {grid-template-columns:minmax(0,1fr);} .pv-risk-list {border-left:0; border-top:1px solid #675781; padding:16px 0 0;}}
+@media(max-width:450px){.pv-matrix-row {gap:3px;grid-template-columns:15px repeat(5,minmax(0,1fr));}.pv-matrix button.pv-cell{min-height:50px;}.pv-cell small{font-size:9px;}.pv-cell strong{font-size:15px;}.pv-filters label{min-width:0;width:100%;}}
